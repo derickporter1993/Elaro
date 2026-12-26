@@ -501,11 +501,17 @@ public with sharing class ElaroDrillDownController {
         if (String.isBlank(value)) {
             return false;
         }
-        String upper = value.toUpperCase();
-        return upper.startsWith('LAST_') || upper.startsWith('THIS_') ||
-               upper.startsWith('NEXT_') || upper.startsWith('N_') ||
-               upper == 'TODAY' || upper == 'YESTERDAY' || upper == 'TOMORROW';
+        return DATE_LITERAL_PATTERN.matcher(value.trim().toUpperCase()).matches();
     }
+
+    // Strict whitelist: anything not matching in full is treated as a plain value (bound/escaped).
+    private static final Pattern DATE_LITERAL_PATTERN = Pattern.compile(
+        'TODAY|YESTERDAY|TOMORROW' +
+        '|(?:LAST|THIS|NEXT)_(?:WEEK|MONTH|QUARTER|YEAR|FISCAL_QUARTER|FISCAL_YEAR)' +
+        '|(?:LAST|NEXT)_90_DAYS' +
+        '|(?:LAST|NEXT)_N_(?:DAYS|WEEKS|MONTHS|QUARTERS|YEARS|FISCAL_QUARTERS|FISCAL_YEARS):\\d{1,4}' +
+        '|N_(?:DAYS|WEEKS|MONTHS|QUARTERS|YEARS|FISCAL_QUARTERS|FISCAL_YEARS)_AGO:\\d{1,4}'
+    );
 
     private static String getObjectLabel(String objectApiName) {
         SObjectType sType = Schema.getGlobalDescribe().get(objectApiName);
