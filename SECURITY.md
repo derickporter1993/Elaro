@@ -5,7 +5,7 @@
 The following versions of Elaro are currently supported with security updates:
 
 | Version | Supported          | Salesforce API |
-|---------| ------------------ | -------------- |
+| ------- | ------------------ | -------------- |
 | 3.1.x   | :white_check_mark: | v66.0          |
 | 3.0.x   | :white_check_mark: | v66.0          |
 | 2.x     | :x:                | v60.0 - v63.0  |
@@ -30,20 +30,22 @@ Security patches are backported to the current major version (3.x) only. Users o
 ### Alternative: Email
 
 If you cannot use GitHub Security Advisories, email **security@elaro.io** with:
+
 - Subject line: `[SECURITY] Elaro - Brief description`
 - Full details of the vulnerability
 - Your contact information for follow-up questions
 
 ## Response Timeline
 
-| Phase | Timeline | Description |
-|-------|----------|-------------|
-| Acknowledgment | Within 5 business days | We confirm receipt and assign a tracking ID |
-| Initial Assessment | Within 10 business days | We validate the vulnerability and assess severity |
-| Fix Development | Varies by severity* | We develop and test a fix |
-| Disclosure | Coordinated with reporter | We publish the advisory and release the fix |
+| Phase              | Timeline                  | Description                                       |
+| ------------------ | ------------------------- | ------------------------------------------------- |
+| Acknowledgment     | Within 5 business days    | We confirm receipt and assign a tracking ID       |
+| Initial Assessment | Within 10 business days   | We validate the vulnerability and assess severity |
+| Fix Development    | Varies by severity\*      | We develop and test a fix                         |
+| Disclosure         | Coordinated with reporter | We publish the advisory and release the fix       |
 
-*Severity-based timelines:*
+_Severity-based timelines:_
+
 - **Critical** (RCE, data breach, authentication bypass): Fix within 14 days
 - **High** (privilege escalation, sensitive data exposure): Fix within 30 days
 - **Medium** (limited impact vulnerabilities): Fix within 60 days
@@ -104,14 +106,14 @@ If you have published a Trust Center with Elaro:
 
 ### Key Security Design Decisions
 
-| Feature | Implementation |
-|---------|---------------|
-| SOQL Security | All queries use `WITH USER_MODE` |
-| DML Security | All DML uses `as user` or `AccessLevel.USER_MODE` |
-| Sharing Model | Explicit `with sharing` / `inherited sharing` on all classes |
-| Dynamic SOQL | Admin-controlled Custom Metadata only; `AccessLevel.USER_MODE` enforced |
-| Trust Center | Token-validated; returns public-safe records only |
-| Secrets | Configured via Salesforce Named Credentials and Custom Metadata |
+| Feature       | Implementation                                                            |
+| ------------- | ------------------------------------------------------------------------- |
+| SOQL Security | All queries use `WITH USER_MODE`                                          |
+| DML Security  | All DML uses `as user` or `AccessLevel.USER_MODE`                         |
+| Sharing Model | Explicit `with sharing` / `inherited sharing` on all classes              |
+| Dynamic SOQL  | Admin-controlled Custom Metadata only; `AccessLevel.USER_MODE` enforced   |
+| Trust Center  | Token-validated; returns public-safe records only                         |
+| Secrets       | Configured via Salesforce Named Credentials and Custom Metadata           |
 | Audit Logging | Structured logging via `ElaroLogger` (Platform Event persistence planned) |
 
 ### Known Security Considerations
@@ -124,20 +126,22 @@ The following are documented security considerations, not vulnerabilities:
 
 ## Security Contacts
 
-| Role | Contact | Response Time |
-|------|---------|---------------|
-| Security Team | security@elaro.io | 5 business days |
+| Role             | Contact              | Response Time    |
+| ---------------- | -------------------- | ---------------- |
+| Security Team    | security@elaro.io    | 5 business days  |
 | Engineering Lead | engineering@elaro.io | 10 business days |
 
 ## Scope
 
 This security policy covers:
+
 - Elaro managed package (both main and Health Check packages)
 - Elaro CLI and platform tooling
 - Trust Center public access endpoints
 - GitHub repository and CI/CD pipeline
 
 This security policy does **not** cover:
+
 - Salesforce platform security (report to Salesforce)
 - Third-party integrations (report to respective vendors)
 - Custom modifications made by customers
@@ -148,5 +152,5 @@ We thank the security researchers and community members who have responsibly dis
 
 ---
 
-*Last updated: 2026-07-20*
-*Policy version: 1.0*
+_Last updated: 2026-07-20_
+_Policy version: 1.0_
