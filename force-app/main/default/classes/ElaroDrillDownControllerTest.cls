@@ -408,4 +408,63 @@ private class ElaroDrillDownControllerTest {
         Assert.areEqual('=', f.operator, 'Operator should be set');
         Assert.areEqual('Test', f.value, 'Value should be set');
     }
+
+    private static String buildFilterContext(String field, String op, String value) {
+        return JSON.serialize(new Map<String, Object>{
+            'objectApiName' => 'Account',
+            'displayFields' => new List<String>{'Name'},
+            'filters' => new List<Object>{
+                new Map<String, Object>{
+                    'field' => field,
+                    'operator' => op,
+                    'value' => value
+                }
+            },
+            'pageSize' => 50,
+            'offset' => 0
+        });
+    }
+
+    @isTest
+    static void testDateLiteralInjectionNotExecuted() {
+        // If the payload were inlined, "OR Name != null" would match all 30 accounts.
+        Integer rows = -1;
+        Test.startTest();
+        try {
+            ElaroDrillDownController.DrillDownResult result = ElaroDrillDownController.getRecords(
+                buildFilterContext('Name', '=', 'LAST_N_DAYS:1 OR Name != null'));
+            rows = result.totalCount;
+        } catch (Exception e) {
+            rows = 0; // rejection is also acceptable
+        }
+        Test.stopTest();
+        Assert.areEqual(0, rows, 'Injected value must be treated as plain text, not SOQL');
+    }
+
+    @isTest
+    static void testDateLiteralInjectionNotExecutedInExport() {
+        String csv;
+        Test.startTest();
+        try {
+            csv = ElaroDrillDownController.exportToCSV(
+                buildFilterContext('Name', '=', 'TODAY OR Name != null'));
+        } catch (Exception e) {
+            csv = null; // rejection is also acceptable
+        }
+        Test.stopTest();
+        Assert.isFalse(csv != null && csv.contains('Test Account 1'),
+            'Injected value must not widen the export');
+    }
+
+    @isTest
+    static void testValidDateLiteralsStillWork() {
+        Test.startTest();
+        ElaroDrillDownController.DrillDownResult r1 = ElaroDrillDownController.getRecords(
+            buildFilterContext('CreatedDate', '=', 'TODAY'));
+        ElaroDrillDownController.DrillDownResult r2 = ElaroDrillDownController.getRecords(
+            buildFilterContext('CreatedDate', '>=', 'LAST_N_DAYS:30'));
+        Test.stopTest();
+        Assert.areEqual(30, r1.totalCount, 'TODAY literal should match accounts created today');
+        Assert.areEqual(30, r2.totalCount, 'LAST_N_DAYS:30 literal should match recent accounts');
+    }
 }
