@@ -141,7 +141,7 @@ After installation completes, the `ElaroInstallHandler` automatically executes:
 // Execute Anonymous Apex to verify
 Elaro_AI_Settings__c settings = Elaro_AI_Settings__c.getOrgDefaults();
 System.debug('AI Enabled: ' + settings.AI_Enabled__c); // Should be false
-System.debug('Model: ' + settings.Model_Name__c); // Should be claude-sonnet-4-20250514
+System.debug('Model: ' + settings.Model_Name__c); // Should be claude-sonnet-5-6
 
 // Check audit logs
 List<Elaro_Audit_Log__c> logs = [
@@ -272,7 +272,7 @@ PagerDutyIntegration.triggerIncident('{"alertId":"TEST-001","eventType":"Test Al
 2. Click **Edit** next to organization defaults
 3. Update settings:
    - **AI Enabled:** Checked (only after configuring the AI API Named Credential)
-   - **Model Name:** `claude-sonnet-4-20250514` (default)
+   - **Model Name:** `claude-sonnet-5-6` (default)
    - **Max Tokens:** `4096`
    - **Temperature:** `0.7`
    - **Cache Enabled:** ✅ Checked
@@ -407,7 +407,7 @@ Expected output:
 ```apex
 Elaro_AI_Settings__c settings = Elaro_AI_Settings__c.getOrgDefaults();
 System.assertNotEquals(null, settings, 'AI Settings should exist');
-System.assertEquals('claude-sonnet-4-20250514', settings.Model_Name__c, 'Model should be claude-sonnet-4');
+System.assertEquals('claude-sonnet-5-6', settings.Model_Name__c, 'Model should be claude-sonnet-5-6');
 ```
 
 ### 5. Verify Audit Logging

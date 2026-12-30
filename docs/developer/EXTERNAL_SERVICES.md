@@ -38,7 +38,7 @@ Compliance analysis, event pattern recognition, audit summaries, and natural lan
 **Custom Metadata:**
 
 - Store model selection in `Elaro_AI_Settings__c`
-- Current model: `claude-sonnet-4-20250514`
+- Current model: `claude-sonnet-5-6`
 
 ### API Usage
 

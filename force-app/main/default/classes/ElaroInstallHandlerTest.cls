@@ -74,7 +74,7 @@ private class ElaroInstallHandlerTest {
         Elaro_AI_Settings__c settings = Elaro_AI_Settings__c.getOrgDefaults();
         Assert.areNotEqual(null, settings, 'AI settings should be created on new install');
         Assert.areEqual(false, settings.AI_Enabled__c, 'AI should be disabled by default');
-        Assert.areEqual('claude-sonnet-4-20250514', settings.Model_Name__c, 'Should use latest Claude model');
+        Assert.areEqual(ElaroConstants.CLAUDE_MODEL, settings.Model_Name__c, 'Should use the default Claude model');
         Assert.areEqual(4096, settings.Max_Tokens__c, 'Should set default max tokens');
         Assert.areEqual(0.7, settings.Temperature__c, 'Should set default temperature');
         Assert.areEqual(true, settings.Cache_Enabled__c, 'Cache should be enabled by default');

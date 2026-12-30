@@ -388,6 +388,7 @@ public class ElaroTestDataFactory {
             'type' => 'message',
             'role' => 'assistant',
             'content' => new List<Map<String, Object>>{
+                new Map<String, Object>{ 'type' => 'thinking', 'thinking' => '', 'signature' => 'mock' },
                 new Map<String, Object>{
                     'type' => 'text',
                     'text' => JSON.serialize(new Map<String, Object>{
@@ -402,7 +403,7 @@ public class ElaroTestDataFactory {
                     })
                 }
             },
-            'model' => 'claude-sonnet-4-20250514',
+            'model' => ElaroConstants.CLAUDE_MODEL,
             'stop_reason' => 'end_turn'
         };
         return JSON.serialize(response);

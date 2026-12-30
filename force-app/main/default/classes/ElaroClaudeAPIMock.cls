@@ -96,6 +96,7 @@ public inherited sharing class ElaroClaudeAPIMock implements HttpCalloutMock {
             'type' => 'message',
             'role' => 'assistant',
             'content' => new List<Map<String, Object>>{
+                new Map<String, Object>{ 'type' => 'thinking', 'thinking' => '', 'signature' => 'mock' },
                 new Map<String, Object>{
                     'type' => 'text',
                     'text' => JSON.serialize(new Map<String, Object>{
@@ -110,7 +111,7 @@ public inherited sharing class ElaroClaudeAPIMock implements HttpCalloutMock {
                     })
                 }
             },
-            'model' => 'claude-sonnet-4-20250514',
+            'model' => ElaroConstants.CLAUDE_MODEL,
             'stop_reason' => 'end_turn',
             'usage' => new Map<String, Integer>{
                 'input_tokens' => 150,
