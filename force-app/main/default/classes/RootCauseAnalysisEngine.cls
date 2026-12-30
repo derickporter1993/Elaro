@@ -258,8 +258,9 @@ public with sharing class RootCauseAnalysisEngine {
         req.setTimeout(60000);
         
         Map<String, Object> body = new Map<String, Object>{
-            'model' => 'claude-sonnet-4-20250514',
-            'max_tokens' => 2048,
+            'model' => ElaroConstants.CLAUDE_MODEL,
+            'max_tokens' => ElaroConstants.CLAUDE_MAX_TOKENS,
+            'output_config' => new Map<String, Object>{ 'effort' => ElaroConstants.CLAUDE_EFFORT_MEDIUM },
             'messages' => new List<Map<String, Object>>{
                 new Map<String, Object>{
                     'role' => 'user',
@@ -288,13 +289,12 @@ public with sharing class RootCauseAnalysisEngine {
         result.status = 'SUCCESS';
         
         try {
-            Map<String, Object> responseMap = (Map<String, Object>)JSON.deserializeUntyped(response);
-            List<Object> content = (List<Object>)responseMap.get('content');
+            String text = ElaroClaudeResponse.getText(response);
             
-            if (content != null && !content.isEmpty()) {
-                Map<String, Object> firstContent = (Map<String, Object>)content[0];
-                String text = (String)firstContent.get('text');
-                
+            if (String.isBlank(text)) {
+                result.status = 'ERROR';
+                result.errorMessage = 'No text in AI response';
+            } else {
                 Map<String, Object> rcaData = (Map<String, Object>)JSON.deserializeUntyped(text);
                 
                 result.rootCause = (String)rcaData.get('rootCause');

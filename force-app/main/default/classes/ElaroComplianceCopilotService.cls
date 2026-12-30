@@ -12,8 +12,6 @@ public with sharing class ElaroComplianceCopilotService {
     // ═══════════════════════════════════════════════════════════════
 
     private static final String CALLOUT_ENDPOINT = 'callout:Elaro_Claude_API';
-    private static final String CLAUDE_MODEL = 'claude-sonnet-4-20250514';
-    private static final Integer MAX_TOKENS = 4096;
     private static final Integer TIMEOUT_MS = 60000;
     private static final String CACHE_PARTITION = 'local.ElaroCache';
     private static final Integer CACHE_TTL_SECONDS = 3600; // 1 hour
@@ -264,8 +262,9 @@ public with sharing class ElaroComplianceCopilotService {
 
         // Build request body
         Map<String, Object> requestBody = new Map<String, Object>{
-            'model' => CLAUDE_MODEL,
-            'max_tokens' => MAX_TOKENS,
+            'model' => ElaroConstants.CLAUDE_MODEL,
+            'max_tokens' => ElaroConstants.CLAUDE_MAX_TOKENS,
+            'output_config' => new Map<String, Object>{ 'effort' => ElaroConstants.CLAUDE_EFFORT_MEDIUM },
             'system' => SYSTEM_PROMPT,
             'messages' => new List<Map<String, Object>>{
                 new Map<String, Object>{
@@ -361,13 +360,11 @@ public with sharing class ElaroComplianceCopilotService {
         ComplianceRecommendation rec = new ComplianceRecommendation();
 
         try {
-            Map<String, Object> responseMap = (Map<String, Object>)JSON.deserializeUntyped(response);
-            List<Object> content = (List<Object>)responseMap.get('content');
+            String text = ElaroClaudeResponse.getText(response);
 
-            if (content != null && !content.isEmpty()) {
-                Map<String, Object> firstContent = (Map<String, Object>)content[0];
-                String text = (String)firstContent.get('text');
-
+            if (String.isBlank(text)) {
+                rec = createDefaultRecommendation('No text in AI response');
+            } else {
                 // Parse the JSON response
                 Map<String, Object> recData = (Map<String, Object>)JSON.deserializeUntyped(text);
 
@@ -403,12 +400,10 @@ public with sharing class ElaroComplianceCopilotService {
 
     private static String extractTextFromResponse(String response) {
         try {
-            Map<String, Object> responseMap = (Map<String, Object>)JSON.deserializeUntyped(response);
-            List<Object> content = (List<Object>)responseMap.get('content');
+            String text = ElaroClaudeResponse.getText(response);
 
-            if (content != null && !content.isEmpty()) {
-                Map<String, Object> firstContent = (Map<String, Object>)content[0];
-                return (String)firstContent.get('text');
+            if (String.isNotBlank(text)) {
+                return text;
             }
         } catch (Exception e) {
             ElaroLogger.warn('Error extracting text: ' + e.getMessage());

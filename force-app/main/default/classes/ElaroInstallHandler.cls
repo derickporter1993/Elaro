@@ -89,7 +89,7 @@ global without sharing class ElaroInstallHandler implements InstallHandler {
             Elaro_AI_Settings__c defaultSettings = new Elaro_AI_Settings__c(
                 SetupOwnerId = UserInfo.getOrganizationId(), // Organization-wide default
                 AI_Enabled__c = false, // Disabled by default - admin must enable after configuring Named Credential
-                Model_Name__c = 'claude-sonnet-4-20250514', // Latest Claude model
+                Model_Name__c = ElaroConstants.CLAUDE_MODEL,
                 Max_Tokens__c = 4096,
                 Temperature__c = 0.7,
                 Cache_Enabled__c = true,

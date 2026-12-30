@@ -1595,8 +1595,8 @@ def call_claude_risk_analysis(payload: Dict) -> Dict:
     prompt = build_risk_analysis_prompt(payload)
 
     request_payload = {
-        'model': 'claude-sonnet-4-20250514',  # Use Sonnet for speed
-        'max_tokens': 4096,
+        'model': 'claude-sonnet-5-6',  # Use Sonnet for speed
+        'max_tokens': 16000,  # Thinking counts toward this limit
         'messages': [{
             'role': 'user',
             'content': prompt

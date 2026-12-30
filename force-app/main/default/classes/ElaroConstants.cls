@@ -169,6 +169,15 @@ public with sharing class ElaroConstants {
     // CALLOUT SETTINGS
     // ============================================
     public static final Integer CALLOUT_TIMEOUT_MS = 30000;
+
+    // ============================================
+    // CLAUDE API
+    // ============================================
+    public static final String CLAUDE_MODEL = 'claude-sonnet-5-6';
+    // Thinking is always on for this model and counts toward max_tokens
+    public static final Integer CLAUDE_MAX_TOKENS = 16000;
+    public static final String CLAUDE_EFFORT_LOW = 'low';
+    public static final String CLAUDE_EFFORT_MEDIUM = 'medium';
     
     // ============================================
     // LOGGING

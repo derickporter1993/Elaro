@@ -241,8 +241,9 @@ public with sharing class NaturalLanguageQueryService {
         req.setTimeout(ElaroConstants.CALLOUT_TIMEOUT_MS);
         
         Map<String, Object> body = new Map<String, Object>{
-            'model' => 'claude-sonnet-4-20250514',
-            'max_tokens' => 1024,
+            'model' => ElaroConstants.CLAUDE_MODEL,
+            'max_tokens' => ElaroConstants.CLAUDE_MAX_TOKENS,
+            'output_config' => new Map<String, Object>{ 'effort' => ElaroConstants.CLAUDE_EFFORT_LOW },
             'messages' => new List<Map<String, Object>>{
                 new Map<String, Object>{
                     'role' => 'user',
@@ -281,13 +282,9 @@ public with sharing class NaturalLanguageQueryService {
      */
     private static String extractSOQLFromResponse(String response) {
         try {
-            Map<String, Object> responseMap = (Map<String, Object>)JSON.deserializeUntyped(response);
-            List<Object> content = (List<Object>)responseMap.get('content');
+            String text = ElaroClaudeResponse.getText(response);
             
-            if (content != null && !content.isEmpty()) {
-                Map<String, Object> firstContent = (Map<String, Object>)content[0];
-                String text = (String)firstContent.get('text');
-                
+            if (String.isNotBlank(text)) {
                 // Clean up the response
                 text = text.trim();
                 if (text.startsWith('```')) {
